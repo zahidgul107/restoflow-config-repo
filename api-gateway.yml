@@ -34,6 +34,7 @@ spring:
               - http://localhost:5174
               - http://192.168.1.6:5173
               - http://192.168.1.6:5174
+              - http://192.168.1.10:5175
               - https://e059-2401-4900-1c39-e510-14c5-4160-4266-d8c4.ngrok-free.app
               - https://130.210.20.40.sslip.io
               - https://orders.130.210.20.40.sslip.io
