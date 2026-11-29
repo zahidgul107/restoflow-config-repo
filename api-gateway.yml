@@ -59,6 +59,18 @@ spring:
           uri: lb://identity-service
           predicates: [ "Path=/api/v1/users/**" ]
           filters: [ "StripPrefix=2" ]
+        - id: identity-team
+          uri: lb://identity-service
+          predicates: [ "Path=/api/v1/team/**" ]
+          filters: [ "StripPrefix=2" ]
+        - id: identity-platform
+          uri: lb://identity-service
+          predicates: [ "Path=/api/v1/platform/**" ]
+          filters: [ "StripPrefix=2" ]       
+        - id: identity-public-signup
+          uri: lb://identity-service
+          predicates: [ "Path=/api/v1/public/signup-requests,/api/v1/public/signup-requests/**" ]
+          filters: [ "StripPrefix=2" ]           
 
         - id: order-service-merchant-status
           uri: lb://order-service
@@ -134,13 +146,4 @@ spring:
           uri: lb://menu-service
           predicates: [ "Path=/api/v1/menu-items/**" ]
           filters: [ "StripPrefix=2" ]
-          
-        - id: identity-platform
-          uri: lb://identity-service
-          predicates: [ "Path=/api/v1/platform/**" ]
-          filters: [ "StripPrefix=2" ] 
-          
-        - id: identity-public-signup
-          uri: lb://identity-service
-          predicates: [ "Path=/api/v1/public/signup-requests,/api/v1/public/signup-requests/**" ]
-          filters: [ "StripPrefix=2" ]         
+                  
