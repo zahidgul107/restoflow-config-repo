@@ -31,6 +31,10 @@ app:
     secret: ${JWT_SECRET}
     access-token-expiry-minutes: 2
     refresh-token-expiry-days: 30
+  password-reset:
+    token-expiry-minutes: 2
+    rate-limit-per-email-per-hour: 1
+    rate-limit-per-ip-per-hour: 3
 
 logging:
   level:
