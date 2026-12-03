@@ -32,9 +32,9 @@ app:
     access-token-expiry-minutes: 2
     refresh-token-expiry-days: 30
   password-reset:
-    token-expiry-minutes: 2
-    rate-limit-per-email-per-hour: 1
-    rate-limit-per-ip-per-hour: 3
+    token-expiry-minutes: 30
+    rate-limit-per-email-per-hour: 3
+    rate-limit-per-ip-per-hour: 10
 
 logging:
   level:
