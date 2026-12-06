@@ -31,7 +31,7 @@ app:
     type: local
     root: ${APP_STORAGE_ROOT:/data/uploads}
     public-base-url: ${APP_STORAGE_PUBLIC_BASE_URL:http://localhost:8080}
-    serve-files: ${APP_STORAGE_SERVE_FILES:true}
+    serve-files: ${APP_STORAGE_SERVE_FILES:false}
 
 info:
   app:

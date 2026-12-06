@@ -13,10 +13,10 @@ spring:
     locations: classpath:db/migration
     baseline-on-migrate: true
     baseline-version: 0
-    servlet:
-      multipart:
-        max-file-size: 2MB
-        max-request-size: 3MB
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
   mail:
     host: ${MAIL_HOST:}
     port: ${MAIL_PORT:}
