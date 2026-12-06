@@ -14,6 +14,10 @@ spring:
     table: flyway_schema_history_menu
     baseline-on-migrate: true
     baseline-version: 0
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
 
 logging:
   level:
