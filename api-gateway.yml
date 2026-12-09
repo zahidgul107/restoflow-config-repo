@@ -138,6 +138,10 @@ spring:
           uri: lb://payment-service
           predicates: ['Path=/api/v1/billing/**']
           filters: ['StripPrefix=2']
+        - id: payment-service-public-billing
+          uri: lb://payment-service
+          predicates: ['Path=/api/v1/public/billing/**']
+          filters: ['StripPrefix=2']
         - id: payment-service-subscription-webhook
           uri: lb://payment-service
           predicates: ['Path=/api/v1/public/payments/subscription-webhook']
