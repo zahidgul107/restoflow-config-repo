@@ -13,7 +13,7 @@ info:
 
 logging:
   level:
-    com.restoflow.gateway: DEBUG   # your real base package
+    com.restoflow.gateway: DEBUG # your real base package
 
 management:
   endpoints:
@@ -30,135 +30,142 @@ spring:
       routes:
         - id: identity-auth
           uri: lb://identity-service
-          predicates: [ "Path=/api/v1/auth/**" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/auth/**']
+          filters: ['StripPrefix=2']
         - id: identity-admin
           uri: lb://identity-service
-          predicates: [ "Path=/api/v1/admin/**" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/admin/**']
+          filters: ['StripPrefix=2']
         - id: identity-users
           uri: lb://identity-service
-          predicates: [ "Path=/api/v1/users/**" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/users/**']
+          filters: ['StripPrefix=2']
         - id: identity-team
           uri: lb://identity-service
-          predicates: [ "Path=/api/v1/team/**" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/team/**']
+          filters: ['StripPrefix=2']
         - id: identity-platform
           uri: lb://identity-service
-          predicates: [ "Path=/api/v1/platform/**" ]
-          filters: [ "StripPrefix=2" ]       
+          predicates: ['Path=/api/v1/platform/**']
+          filters: ['StripPrefix=2']
         - id: identity-public-signup
           uri: lb://identity-service
-          predicates: [ "Path=/api/v1/public/signup-requests,/api/v1/public/signup-requests/**" ]
-          filters: [ "StripPrefix=2" ]
+          predicates:
+            [
+              'Path=/api/v1/public/signup-requests,/api/v1/public/signup-requests/**',
+            ]
+          filters: ['StripPrefix=2']
         - id: files
           uri: lb://identity-service
-          predicates: [ "Path=/files/**" ]
-          filters: [ "StripPrefix=0" ]
-      
+          predicates: ['Path=/files/**']
+          filters: ['StripPrefix=0']
+
         - id: order-service-merchant-status
           uri: lb://order-service
-          predicates: [ "Path=/api/v1/restaurants/*/orders/*/status" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/restaurants/*/orders/*/status']
+          filters: ['StripPrefix=2']
         - id: order-service-merchant-orders
           uri: lb://order-service
-          predicates: [ "Path=/api/v1/restaurants/*/orders" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/restaurants/*/orders']
+          filters: ['StripPrefix=2']
         - id: order-service-merchant-order-detail
           uri: lb://order-service
-          predicates: [ "Path=/api/v1/restaurants/*/orders/*" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/restaurants/*/orders/*']
+          filters: ['StripPrefix=2']
         - id: order-service-merchant-stats
           uri: lb://order-service
-          predicates: [ "Path=/api/v1/restaurants/*/stats,/api/v1/restaurants/*/stats/**" ]
-          filters: [ "StripPrefix=2" ]
+          predicates:
+            ['Path=/api/v1/restaurants/*/stats,/api/v1/restaurants/*/stats/**']
+          filters: ['StripPrefix=2']
 
         - id: payment-service-onboarding-start
           uri: lb://payment-service
-          predicates: [ "Path=/api/v1/restaurants/*/payment-onboarding/start" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/restaurants/*/payment-onboarding/start']
+          filters: ['StripPrefix=2']
         - id: payment-service-onboarding-status
           uri: lb://payment-service
-          predicates: [ "Path=/api/v1/restaurants/*/payment-onboarding/status" ]
-          filters: [ "StripPrefix=2" ]
-		  
+          predicates: ['Path=/api/v1/restaurants/*/payment-onboarding/status']
+          filters: ['StripPrefix=2']
+
         - id: order-service-promos
           uri: lb://order-service
-          predicates: [ "Path=/api/v1/restaurants/*/promos,/api/v1/restaurants/*/promos/**" ]
-          filters: [ "StripPrefix=2" ]
+          predicates:
+            [
+              'Path=/api/v1/restaurants/*/promos,/api/v1/restaurants/*/promos/**',
+            ]
+          filters: ['StripPrefix=2']
 
         - id: restaurant-service-authenticated
           uri: lb://restaurant-service
-          predicates: [ "Path=/api/v1/restaurants/**" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/restaurants/**']
+          filters: ['StripPrefix=2']
 
         - id: menu-service-public
           uri: lb://menu-service
-          predicates: [ "Path=/api/v1/public/restaurants/*/menu" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/public/restaurants/*/menu']
+          filters: ['StripPrefix=2']
         - id: order-service-checkout
           uri: lb://payment-service
-          predicates: [ "Path=/api/v1/public/orders/*/checkout-session" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/public/orders/*/checkout-session']
+          filters: ['StripPrefix=2']
         - id: order-service-public-order
           uri: lb://order-service
-          predicates: [ "Path=/api/v1/public/orders/*" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/public/orders/*']
+          filters: ['StripPrefix=2']
         - id: order-service-public-order-history
           uri: lb://order-service
-          predicates: [ "Path=/api/v1/public/orders" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/public/orders']
+          filters: ['StripPrefix=2']
 
         - id: order-service-public-quote
           uri: lb://order-service
-          predicates: [ "Path=/api/v1/public/restaurants/*/orders/quote" ]
-          filters: [ "StripPrefix=2" ]
-		  
+          predicates: ['Path=/api/v1/public/restaurants/*/orders/quote']
+          filters: ['StripPrefix=2']
+
         - id: payment-service-connect-webhook
           uri: lb://payment-service
-          predicates: [ "Path=/api/v1/public/payments/connect-webhook" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/public/payments/connect-webhook']
+          filters: ['StripPrefix=2']
         - id: payment-service-webhook
           uri: lb://payment-service
-          predicates: [ "Path=/api/v1/public/payments/webhook" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/public/payments/webhook']
+          filters: ['StripPrefix=2']
         - id: payment-service-razorpay-webhook
           uri: lb://payment-service
-          predicates: [ "Path=/api/v1/public/payments/razorpay-webhook" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/public/payments/razorpay-webhook']
+          filters: ['StripPrefix=2']
         - id: payment-service-billing
           uri: lb://payment-service
-          predicates: [ "Path=/api/v1/billing/**" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/billing/**']
+          filters: ['StripPrefix=2']
         - id: payment-service-subscription-webhook
           uri: lb://payment-service
-          predicates: [ "Path=/api/v1/public/payments/subscription-webhook" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/public/payments/subscription-webhook']
+          filters: ['StripPrefix=2']
         - id: payment-service-razorpay-subscription-webhook
           uri: lb://payment-service
-          predicates: [ "Path=/api/v1/public/payments/razorpay-subscription-webhook" ]
-          filters: [ "StripPrefix=2" ]
+          predicates:
+            ['Path=/api/v1/public/payments/razorpay-subscription-webhook']
+          filters: ['StripPrefix=2']
 
         - id: order-service-public
           uri: lb://order-service
-          predicates: [ "Path=/api/v1/public/restaurants/*/orders" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/public/restaurants/*/orders']
+          filters: ['StripPrefix=2']
         - id: restaurant-service-public
           uri: lb://restaurant-service
-          predicates: [ "Path=/api/v1/public/restaurants/**" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/public/restaurants/**']
+          filters: ['StripPrefix=2']
 
         - id: menu-service-authenticated
           uri: lb://menu-service
-          predicates: [ "Path=/api/v1/menu-items/**" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/menu-items/**']
+          filters: ['StripPrefix=2']
         - id: menu-service-categories
           uri: lb://menu-service
-          predicates: [ "Path=/api/v1/menu-categories/**" ]
-          filters: [ "StripPrefix=2" ]
+          predicates: ['Path=/api/v1/menu-categories/**']
+          filters: ['StripPrefix=2']
         - id: menu-service-modifier-groups
           uri: lb://menu-service
-          predicates: [ "Path=/api/v1/modifier-groups/**" ]
-          filters: [ "StripPrefix=2" ]
-                  
+          predicates: ['Path=/api/v1/modifier-groups/**']
+          filters: ['StripPrefix=2']
