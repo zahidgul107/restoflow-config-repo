@@ -32,7 +32,7 @@ stripe:
       signingSecret: ${STRIPE_CONNECT_WEBHOOK_SIGNING_SECRET}
 
 razorpay:
-  mode: ${RAZORPAY_MODE:STANDARD}   # STANDARD | ROUTE
+  mode: ${RAZORPAY_MODE:STANDARD} # STANDARD | ROUTE
   keyId: ${RAZORPAY_KEY_ID}
   keySecret: ${RAZORPAY_KEY_SECRET}
   route:
@@ -43,8 +43,8 @@ razorpay:
     expire-minutes: ${RAZORPAY_PAYMENT_LINK_EXPIRE_MINUTES:60}
 
 refund:
-  sweep-interval-ms: 1800000     # 30 minutes
-  pending-max-age-ms: 900000     # 15 minutes
+  sweep-interval-ms: 1800000 # 30 minutes
+  pending-max-age-ms: 900000 # 15 minutes
 
 # Diner-facing SPA origin: used to build Stripe return URLs and to allowlist
 # client-supplied return URLs. Not a secret.
@@ -55,21 +55,21 @@ app:
     enabled: ${BILLING_ENABLED:false}
     grace-days: ${BILLING_GRACE_DAYS:7}
     return-url: ${BILLING_RETURN_URL:http://localhost:5174/billing}
-	# Stripe (non-IN tenants): recurring Price IDs (price_...)
+    # Stripe (non-IN tenants): recurring Price IDs (price_...)
     stripe-price-starter: ${STRIPE_PRICE_STARTER:}
     stripe-price-growth: ${STRIPE_PRICE_GROWTH:}
     stripe-price-chain: ${STRIPE_PRICE_CHAIN:}
     stripe-billing-webhook-secret: ${STRIPE_BILLING_WEBHOOK_SIGNING_SECRET:}
-	# Razorpay (IN tenants): plan_... (blank = auto-create from amount below)
+    # Razorpay (IN tenants): plan_... (blank = auto-create from amount below)
     razorpay-plan-starter: ${RAZORPAY_PLAN_STARTER:}
     razorpay-plan-growth: ${RAZORPAY_PLAN_GROWTH:}
     razorpay-plan-chain: ${RAZORPAY_PLAN_CHAIN:}
     razorpay-subscription-webhook-secret: ${RAZORPAY_SUBSCRIPTION_WEBHOOK_SIGNING_SECRET:}
-	# Optional display labels on the billing page
+    # Optional display labels on the billing page
     display-price-starter: ${BILLING_DISPLAY_PRICE_STARTER:$29/mo}
     display-price-growth: ${BILLING_DISPLAY_PRICE_GROWTH:$79/mo}
     display-price-chain: ${BILLING_DISPLAY_PRICE_CHAIN:$249/mo}
 
 logging:
   level:
-    com.restoflow.payment: DEBUG   # use your real base package
+    com.restoflow.payment: DEBUG # use your real base package
