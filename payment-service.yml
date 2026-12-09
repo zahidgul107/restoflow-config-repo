@@ -65,6 +65,9 @@ app:
     razorpay-plan-growth: ${RAZORPAY_PLAN_GROWTH:}
     razorpay-plan-chain: ${RAZORPAY_PLAN_CHAIN:}
     razorpay-subscription-webhook-secret: ${RAZORPAY_SUBSCRIPTION_WEBHOOK_SIGNING_SECRET:}
+    razorpay-plan-amount-starter: ${RAZORPAY_PLAN_AMOUNT_STARTER:249900}
+    razorpay-plan-amount-growth: ${RAZORPAY_PLAN_AMOUNT_GROWTH:649900}
+    razorpay-plan-amount-chain: ${RAZORPAY_PLAN_AMOUNT_CHAIN:1999900}
     # Optional display labels on the billing page
     display-price-starter: ${BILLING_DISPLAY_PRICE_STARTER:$29/mo}
     display-price-growth: ${BILLING_DISPLAY_PRICE_GROWTH:$79/mo}
