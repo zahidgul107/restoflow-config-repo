@@ -39,6 +39,9 @@ app:
     token-expiry-minutes: 30
     rate-limit-per-email-per-hour: 3
     rate-limit-per-ip-per-hour: 10
+  billing:
+    enabled: ${BILLING_ENABLED:false}
+    grace-days: ${BILLING_GRACE_DAYS:7}
 
 logging:
   level:

@@ -82,6 +82,11 @@ spring:
           uri: lb://payment-service
           predicates: [ "Path=/api/v1/restaurants/*/payment-onboarding/status" ]
           filters: [ "StripPrefix=2" ]
+		  
+        - id: order-service-promos
+          uri: lb://order-service
+          predicates: [ "Path=/api/v1/restaurants/*/promos,/api/v1/restaurants/*/promos/**" ]
+          filters: [ "StripPrefix=2" ]
 
         - id: restaurant-service-authenticated
           uri: lb://restaurant-service
@@ -105,6 +110,11 @@ spring:
           predicates: [ "Path=/api/v1/public/orders" ]
           filters: [ "StripPrefix=2" ]
 
+        - id: order-service-public-quote
+          uri: lb://order-service
+          predicates: [ "Path=/api/v1/public/restaurants/*/orders/quote" ]
+          filters: [ "StripPrefix=2" ]
+		  
         - id: payment-service-connect-webhook
           uri: lb://payment-service
           predicates: [ "Path=/api/v1/public/payments/connect-webhook" ]
@@ -116,6 +126,18 @@ spring:
         - id: payment-service-razorpay-webhook
           uri: lb://payment-service
           predicates: [ "Path=/api/v1/public/payments/razorpay-webhook" ]
+          filters: [ "StripPrefix=2" ]
+        - id: payment-service-billing
+          uri: lb://payment-service
+          predicates: [ "Path=/api/v1/billing/**" ]
+          filters: [ "StripPrefix=2" ]
+        - id: payment-service-subscription-webhook
+          uri: lb://payment-service
+          predicates: [ "Path=/api/v1/public/payments/subscription-webhook" ]
+          filters: [ "StripPrefix=2" ]
+        - id: payment-service-razorpay-subscription-webhook
+          uri: lb://payment-service
+          predicates: [ "Path=/api/v1/public/payments/razorpay-subscription-webhook" ]
           filters: [ "StripPrefix=2" ]
 
         - id: order-service-public
@@ -130,5 +152,13 @@ spring:
         - id: menu-service-authenticated
           uri: lb://menu-service
           predicates: [ "Path=/api/v1/menu-items/**" ]
+          filters: [ "StripPrefix=2" ]
+        - id: menu-service-categories
+          uri: lb://menu-service
+          predicates: [ "Path=/api/v1/menu-categories/**" ]
+          filters: [ "StripPrefix=2" ]
+        - id: menu-service-modifier-groups
+          uri: lb://menu-service
+          predicates: [ "Path=/api/v1/modifier-groups/**" ]
           filters: [ "StripPrefix=2" ]
                   

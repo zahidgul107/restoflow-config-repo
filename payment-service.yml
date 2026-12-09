@@ -51,6 +51,24 @@ refund:
 app:
   frontend:
     base-url: ${FRONTEND_BASE_URL}
+  billing:
+    enabled: ${BILLING_ENABLED:false}
+    grace-days: ${BILLING_GRACE_DAYS:7}
+    return-url: ${BILLING_RETURN_URL:http://localhost:5174/billing}
+	# Stripe (non-IN tenants): recurring Price IDs (price_...)
+    stripe-price-starter: ${STRIPE_PRICE_STARTER:}
+    stripe-price-growth: ${STRIPE_PRICE_GROWTH:}
+    stripe-price-chain: ${STRIPE_PRICE_CHAIN:}
+    stripe-billing-webhook-secret: ${STRIPE_BILLING_WEBHOOK_SIGNING_SECRET:}
+	# Razorpay (IN tenants): plan_... (blank = auto-create from amount below)
+    razorpay-plan-starter: ${RAZORPAY_PLAN_STARTER:}
+    razorpay-plan-growth: ${RAZORPAY_PLAN_GROWTH:}
+    razorpay-plan-chain: ${RAZORPAY_PLAN_CHAIN:}
+    razorpay-subscription-webhook-secret: ${RAZORPAY_SUBSCRIPTION_WEBHOOK_SIGNING_SECRET:}
+	# Optional display labels on the billing page
+    display-price-starter: ${BILLING_DISPLAY_PRICE_STARTER:$29/mo}
+    display-price-growth: ${BILLING_DISPLAY_PRICE_GROWTH:$79/mo}
+    display-price-chain: ${BILLING_DISPLAY_PRICE_CHAIN:$249/mo}
 
 logging:
   level:
