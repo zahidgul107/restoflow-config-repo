@@ -156,6 +156,10 @@ spring:
           uri: lb://order-service
           predicates: ['Path=/api/v1/public/restaurants/*/orders']
           filters: ['StripPrefix=2']
+        - id: order-service-public-promos
+          uri: lb://order-service
+          predicates: ['Path=/api/v1/public/restaurants/*/promos']
+          filters: ['StripPrefix=2']
         - id: restaurant-service-public
           uri: lb://restaurant-service
           predicates: ['Path=/api/v1/public/restaurants/**']
