@@ -86,6 +86,10 @@ spring:
           uri: lb://payment-service
           predicates: ['Path=/api/v1/restaurants/*/payment-onboarding/status']
           filters: ['StripPrefix=2']
+        - id: payment-service-onboarding-dashboard-link
+          uri: lb://payment-service
+          predicates: ['Path=/api/v1/restaurants/*/payment-onboarding/dashboard-link']
+          filters: ['StripPrefix=2']
 
         - id: order-service-promos
           uri: lb://order-service
