@@ -42,6 +42,12 @@ razorpay:
   payment-link:
     expire-minutes: ${RAZORPAY_PAYMENT_LINK_EXPIRE_MINUTES:60}
 
+# Key used to encrypt per-tenant gateway secrets at rest (AES-GCM). Use a long
+# random value, e.g. `openssl rand -base64 48`. Never commit the real value.
+payment:
+  credentials:
+    encryption-key: ${PAYMENT_CREDENTIAL_ENCRYPTION_KEY:}
+
 refund:
   sweep-interval-ms: 1800000 # 30 minutes
   pending-max-age-ms: 900000 # 15 minutes
