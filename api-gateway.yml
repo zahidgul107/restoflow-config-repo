@@ -90,6 +90,13 @@ spring:
           uri: lb://payment-service
           predicates: ['Path=/api/v1/restaurants/*/payment-onboarding/dashboard-link']
           filters: ['StripPrefix=2']
+        # Catch-all for the rest of the payment onboarding API (connect,
+        # disconnect, and future OAuth endpoints). Must stay above the
+        # restaurant-service catch-all, which would otherwise swallow it.
+        - id: payment-service-onboarding
+          uri: lb://payment-service
+          predicates: ['Path=/api/v1/restaurants/*/payment-onboarding/**']
+          filters: ['StripPrefix=2']
 
         - id: order-service-promos
           uri: lb://order-service
