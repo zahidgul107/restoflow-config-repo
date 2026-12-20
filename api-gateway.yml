@@ -44,6 +44,12 @@ spring:
           uri: lb://identity-service
           predicates: ['Path=/api/v1/team/**']
           filters: ['StripPrefix=2']
+        # SaaS invoices live in payment-service, so this route must precede
+        # the identity-platform catch-all below or they would 404 there.
+        - id: payment-service-platform-billing
+          uri: lb://payment-service
+          predicates: ['Path=/api/v1/platform/admin/billing/**']
+          filters: ['StripPrefix=2']
         - id: identity-platform
           uri: lb://identity-service
           predicates: ['Path=/api/v1/platform/**']
