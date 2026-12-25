@@ -74,7 +74,8 @@ app:
     razorpay-plan-amount-starter: ${RAZORPAY_PLAN_AMOUNT_STARTER:249900}
     razorpay-plan-amount-growth: ${RAZORPAY_PLAN_AMOUNT_GROWTH:649900}
     razorpay-plan-amount-chain: ${RAZORPAY_PLAN_AMOUNT_CHAIN:1999900}
-    # Optional display labels on the billing page
+    # Optional USD display labels on the billing page (used for non-IN tenants).
+    # IN tenants display INR labels derived from the razorpay-plan-amount-* values above.
     display-price-starter: ${BILLING_DISPLAY_PRICE_STARTER:$29/mo}
     display-price-growth: ${BILLING_DISPLAY_PRICE_GROWTH:$79/mo}
     display-price-chain: ${BILLING_DISPLAY_PRICE_CHAIN:$249/mo}
