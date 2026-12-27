@@ -66,6 +66,19 @@ spring:
           predicates: ['Path=/files/**']
           filters: ['StripPrefix=0']
 
+        # Counter ordering routes must precede the generic merchant-order routes.
+        - id: order-service-merchant-quote
+          uri: lb://order-service
+          predicates: ['Path=/api/v1/restaurants/*/orders/quote']
+          filters: ['StripPrefix=2']
+        - id: order-service-merchant-mark-paid
+          uri: lb://order-service
+          predicates: ['Path=/api/v1/restaurants/*/orders/*/mark-paid']
+          filters: ['StripPrefix=2']
+        - id: payment-service-counter-payment-link
+          uri: lb://payment-service
+          predicates: ['Path=/api/v1/restaurants/*/orders/*/payment-link']
+          filters: ['StripPrefix=2']
         - id: order-service-merchant-status
           uri: lb://order-service
           predicates: ['Path=/api/v1/restaurants/*/orders/*/status']
