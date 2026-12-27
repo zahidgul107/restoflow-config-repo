@@ -125,6 +125,12 @@ spring:
           uri: lb://payment-service
           predicates: ['Path=/api/v1/public/orders/*/checkout-session']
           filters: ['StripPrefix=2']
+        # Public SSE stream for diner order tracking; must precede the single-segment
+        # public-order route (and is more specific than catch-alls).
+        - id: order-service-public-order-stream
+          uri: lb://order-service
+          predicates: ['Path=/api/v1/public/orders/*/stream']
+          filters: ['StripPrefix=2']
         - id: order-service-public-order
           uri: lb://order-service
           predicates: ['Path=/api/v1/public/orders/*']
