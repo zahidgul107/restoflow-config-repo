@@ -39,6 +39,11 @@ app:
     token-expiry-minutes: 30
     rate-limit-per-email-per-hour: 3
     rate-limit-per-ip-per-hour: 10
+  google:
+    # OAuth client ID for diner Google sign-in (public identifier, not a secret;
+    # the same value is exposed to the browser as VITE_GOOGLE_CLIENT_ID).
+    # Empty disables POST /auth/google server-side.
+    client-id: ${GOOGLE_CLIENT_ID:}
   billing:
     enabled: ${BILLING_ENABLED:false}
     grace-days: ${BILLING_GRACE_DAYS:7}
